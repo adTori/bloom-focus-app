@@ -2,7 +2,7 @@
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/studyflower
+**URL**: [https://lovable.dev/projects/studyflower](https://lovable.dev/projects/92a9b2c1-90d1-4e28-82b5-3084582c9651)
 
 ## How can I edit this code?
 
@@ -10,7 +10,7 @@ There are several ways of editing your application.
 
 **Use Lovable**
 
-Simply visit the [Lovable Project]([https://lovable.dev/projects/studyflower](https://studyflower.lovable.app) and start prompting.
+Simply visit the [Lovable Project]([https://lovable.dev/projects/studyflower]( https://studyflower.lovable.app ) and start prompting.
 
 Changes made via Lovable will be committed automatically to this repo.
 
