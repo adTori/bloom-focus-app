@@ -16,11 +16,13 @@ const Home = () => {
         {/* Illustrations Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 max-w-4xl mx-auto mb-12">
           <div className="flex justify-center animate-float" style={{ animationDelay: "0s" }}>
-            <img 
-              src={booksFlowers} 
-              alt="Books with flowers" 
-              className="w-48 h-48 md:w-64 md:h-64 object-contain drop-shadow-lg"
-            />
+            <div className="bg-card rounded-2xl p-4 shadow-card">
+              <img 
+                src={booksFlowers} 
+                alt="Books with flowers" 
+                className="w-48 h-48 md:w-56 md:h-56 object-contain"
+              />
+            </div>
           </div>
           
           <div className="flex flex-col items-center gap-4 animate-float" style={{ animationDelay: "0.5s" }}>
