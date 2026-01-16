@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Plus, X, Play, Pause, RotateCcw, Check } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import meditation from "@/assets/meditation.png";
 import booksFlowers from "@/assets/books-flowers.png";
 import { useNavigate } from "react-router-dom";
@@ -192,11 +193,18 @@ const Study = () => {
                 key={task.id}
                 className="flex items-center gap-3 bg-background rounded-xl p-3 shadow-soft"
               >
+                <Checkbox 
+                  checked={task.completed}
+                  onCheckedChange={(checked) => 
+                    setTasks(tasks.map(t => t.id === task.id ? {...t, completed: checked as boolean} : t))
+                  }
+                  className="data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                />
                 <input 
                   type="text"
                   value={task.name}
                   onChange={(e) => setTasks(tasks.map(t => t.id === task.id ? {...t, name: e.target.value} : t))}
-                  className="flex-1 bg-transparent outline-none font-medium"
+                  className={`flex-1 bg-transparent outline-none font-medium ${task.completed ? 'line-through text-muted-foreground' : ''}`}
                 />
                 <button 
                   onClick={() => removeTask(task.id)}
