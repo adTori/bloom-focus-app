@@ -43,10 +43,6 @@ const Study = () => {
           if (prev <= 1) {
             setIsRunning(false);
             setShowBreak(true);
-            // Add a flower to garden
-            const earnedFlowers = JSON.parse(localStorage.getItem("earnedFlowers") || "[]");
-            earnedFlowers.push({ id: Date.now(), type: Math.floor(Math.random() * 9) });
-            localStorage.setItem("earnedFlowers", JSON.stringify(earnedFlowers));
             return 0;
           }
           return prev - 1;
@@ -195,9 +191,16 @@ const Study = () => {
               >
                 <Checkbox 
                   checked={task.completed}
-                  onCheckedChange={(checked) => 
-                    setTasks(tasks.map(t => t.id === task.id ? {...t, completed: checked as boolean} : t))
-                  }
+                  onCheckedChange={(checked) => {
+                    const wasCompleted = task.completed;
+                    setTasks(tasks.map(t => t.id === task.id ? {...t, completed: checked as boolean} : t));
+                    // Award flower when task is completed (not uncompleted)
+                    if (checked && !wasCompleted) {
+                      const earnedFlowers = JSON.parse(localStorage.getItem("earnedFlowers") || "[]");
+                      earnedFlowers.push({ id: Date.now(), type: Math.floor(Math.random() * 9), reason: "task" });
+                      localStorage.setItem("earnedFlowers", JSON.stringify(earnedFlowers));
+                    }
+                  }}
                   className="data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                 />
                 <input 
