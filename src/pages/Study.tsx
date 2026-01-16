@@ -43,6 +43,9 @@ const Study = () => {
           if (prev <= 1) {
             setIsRunning(false);
             setShowBreak(true);
+            // Save the completed timer minutes
+            const totalMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
+            localStorage.setItem("totalStudyMinutes", String(totalMinutes + (selectedTime || 0)));
             return 0;
           }
           return prev - 1;

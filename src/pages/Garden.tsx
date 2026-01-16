@@ -18,7 +18,7 @@ const Garden = () => {
     setFlowers(savedFlowers);
   }, []);
 
-  const totalStudyTime = flowers.length * 15; // Assume average 15 min per session
+  const totalStudyMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
 
   return (
     <div className="min-h-screen py-8 px-4">
@@ -43,11 +43,11 @@ const Garden = () => {
             <p className="text-sm text-muted-foreground">Flowers</p>
           </div>
           <div className="bg-card rounded-2xl p-4 text-center shadow-card animate-fade-in" style={{ animationDelay: "0.1s" }}>
-            <p className="text-2xl font-bold text-primary">{totalStudyTime}</p>
+            <p className="text-2xl font-bold text-primary">{totalStudyMinutes}</p>
             <p className="text-sm text-muted-foreground">Minutes</p>
           </div>
           <div className="bg-card rounded-2xl p-4 text-center shadow-card animate-fade-in" style={{ animationDelay: "0.2s" }}>
-            <p className="text-2xl font-bold text-primary">{Math.floor(totalStudyTime / 60)}</p>
+            <p className="text-2xl font-bold text-primary">{Math.floor(totalStudyMinutes / 60)}</p>
             <p className="text-sm text-muted-foreground">Hours</p>
           </div>
           <div className="bg-card rounded-2xl p-4 text-center shadow-card animate-fade-in" style={{ animationDelay: "0.3s" }}>
