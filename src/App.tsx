@@ -9,6 +9,8 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Study from "./pages/Study";
 import Garden from "./pages/Garden";
+import QA from "./pages/QA";
+import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -37,6 +39,8 @@ const AppContent = () => {
         <Route path="/" element={<Home />} />
         <Route path="/study" element={<Study />} />
         <Route path="/garden" element={<Garden />} />
+        <Route path="/qa" element={<QA />} />
+        <Route path="/about" element={<About />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
