@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Plus, X, Play, Pause, RotateCcw, Check } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -33,6 +33,9 @@ const Study = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [showBreak, setShowBreak] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+  
+  // Use ref to track the actual timer duration for when it completes
+  const timerDurationRef = useRef<number>(0);
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -43,9 +46,10 @@ const Study = () => {
           if (prev <= 1) {
             setIsRunning(false);
             setShowBreak(true);
-            // Save the completed timer minutes
+            // Save the completed timer minutes using the ref value
+            const completedMinutes = timerDurationRef.current;
             const totalMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
-            localStorage.setItem("totalStudyMinutes", String(totalMinutes + (selectedTime || 0)));
+            localStorage.setItem("totalStudyMinutes", String(totalMinutes + completedMinutes));
             // Award a flower for completing the timer
             const earnedFlowers = JSON.parse(localStorage.getItem("earnedFlowers") || "[]");
             earnedFlowers.push({ id: Date.now(), type: Math.floor(Math.random() * 9), reason: "timer" });
@@ -68,6 +72,7 @@ const Study = () => {
 
   const startTimer = (minutes: number) => {
     setSelectedTime(minutes);
+    timerDurationRef.current = minutes; // Store the duration in ref
     setTimeRemaining(minutes * 60);
     setIsRunning(true);
     setShowBreak(false);
