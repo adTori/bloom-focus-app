@@ -1,8 +1,10 @@
-import { Flower2 } from "lucide-react";
+import { useState } from "react";
+import { Flower2, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 const Header = () => {
   const location = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   
   const navItems = [
     { label: "Study", path: "/study" },
@@ -11,10 +13,12 @@ const Header = () => {
     { label: "About Us", path: "/about" },
   ];
 
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
     <header className="sticky top-0 z-50 w-full bg-card/80 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to="/" className="flex items-center gap-2 group" onClick={closeMenu}>
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
             <Flower2 className="w-6 h-6 text-primary" />
           </div>
@@ -41,12 +45,40 @@ const Header = () => {
           ))}
         </nav>
 
-        <button className="md:hidden p-2">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+        <button 
+          className="md:hidden p-2 hover:bg-background rounded-lg transition-colors"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          {isMenuOpen ? (
+            <X className="w-6 h-6" />
+          ) : (
+            <Menu className="w-6 h-6" />
+          )}
         </button>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden absolute top-full left-0 right-0 bg-card border-b border-border shadow-lg z-50">
+          <nav className="container mx-auto px-4 py-4 flex flex-col gap-2">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={closeMenu}
+                className={`px-4 py-3 rounded-xl font-medium transition-colors ${
+                  location.pathname === item.path 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-foreground/70 hover:bg-background hover:text-primary"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
     </header>
   );
 };
