@@ -271,7 +271,7 @@ const Study = () => {
           
           <div className="bg-card rounded-2xl py-4 px-6 shadow-soft text-center">
             <p className="font-display text-lg font-medium text-foreground">
-              "Every flower blooms with focus 🌸"
+              "Every flower blooms with focus"
             </p>
             <p className="text-muted-foreground text-xs mt-1">Pick a timer to start growing</p>
           </div>
