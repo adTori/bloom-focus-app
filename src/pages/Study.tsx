@@ -46,6 +46,10 @@ const Study = () => {
             // Save the completed timer minutes
             const totalMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
             localStorage.setItem("totalStudyMinutes", String(totalMinutes + (selectedTime || 0)));
+            // Award a flower for completing the timer
+            const earnedFlowers = JSON.parse(localStorage.getItem("earnedFlowers") || "[]");
+            earnedFlowers.push({ id: Date.now(), type: Math.floor(Math.random() * 9), reason: "timer" });
+            localStorage.setItem("earnedFlowers", JSON.stringify(earnedFlowers));
             return 0;
           }
           return prev - 1;
