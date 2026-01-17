@@ -269,12 +269,11 @@ const Study = () => {
             ))}
           </div>
           
-          <div className="text-center">
-            <p className="text-coral-foreground/70 text-sm mb-2">TIME:</p>
-            <div className="bg-card rounded-2xl py-4 px-6 inline-block shadow-soft">
-              <p className="font-display text-3xl font-bold">45.00</p>
-              <p className="text-muted-foreground text-xs">MIN.</p>
-            </div>
+          <div className="bg-card rounded-2xl py-4 px-6 shadow-soft text-center">
+            <p className="font-display text-lg font-medium text-foreground">
+              "Every flower blooms with focus 🌸"
+            </p>
+            <p className="text-muted-foreground text-xs mt-1">Pick a timer to start growing</p>
           </div>
         </div>
       </div>
