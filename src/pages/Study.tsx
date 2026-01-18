@@ -43,7 +43,7 @@ const Study = () => {
     }
     return [
       { id: "1", name: "Explore this app", completed: false },
-      { id: "2", name: "Learn something new to grow your garden", completed: false },
+      { id: "2", name: "Learn something to grow your garden", completed: false },
     ];
   });
   
