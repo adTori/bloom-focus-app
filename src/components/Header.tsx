@@ -27,7 +27,7 @@ const Header = () => {
           <div className="flex flex-col">
             <span className="font-display text-lg font-bold text-primary leading-tight">STUDY</span>
             <span className="font-display text-lg font-bold text-primary leading-tight">FLOW.ER</span>
-            <span className="text-[10px] text-muted-foreground leading-tight">The emergency room to get the study flow you need</span>
+            <span className="text-[10px] text-muted-foreground leading-tight">The Emergency Room to get the study flow you need</span>
           </div>
         </Link>
         
