@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Plus, X, Play, Pause, RotateCcw, Check } from "lucide-react";
+import { Plus, X, Play, Pause, RotateCcw, Check, Droplet } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import meditation from "@/assets/meditation.png";
 import booksFlowers from "@/assets/books-flowers.png";
@@ -19,13 +19,34 @@ const TIMER_OPTIONS = [
   { minutes: 5, label: "5 min" },
 ];
 
+const POSITIVE_AFFIRMATIONS = [
+  "You're doing amazing! 🌟",
+  "Keep up the great work! 💪",
+  "Your focus is growing stronger! 🌱",
+  "You've got this! ✨",
+  "Every moment counts! 🎯",
+  "Your dedication is inspiring! 🌸",
+  "Stay in the flow! 🌊",
+  "Great things take time! ⏰",
+  "You're making progress! 📈",
+  "Believe in yourself! 💫",
+];
+
 const Study = () => {
   const navigate = useNavigate();
-  const [tasks, setTasks] = useState<Task[]>([
-    { id: "1", name: "Task", completed: false },
-    { id: "2", name: "Task", completed: false },
-    { id: "3", name: "Task", completed: false },
-  ]);
+  
+  // Load tasks from localStorage on mount
+  const [tasks, setTasks] = useState<Task[]>(() => {
+    const savedTasks = localStorage.getItem("studyTasks");
+    if (savedTasks) {
+      return JSON.parse(savedTasks);
+    }
+    return [
+      { id: "1", name: "Explore this app", completed: false },
+      { id: "2", name: "Learn something new to grow your garden", completed: false },
+    ];
+  });
+  
   const [newTask, setNewTask] = useState("");
   const [isAddingTask, setIsAddingTask] = useState(false);
   const [selectedTime, setSelectedTime] = useState<number | null>(null);
@@ -33,9 +54,50 @@ const Study = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [showBreak, setShowBreak] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+  const [showWaterPrep, setShowWaterPrep] = useState(false);
+  const [currentReminder, setCurrentReminder] = useState<string>("");
+  const [pendingTimerMinutes, setPendingTimerMinutes] = useState<number | null>(null);
   
   // Use ref to track the actual timer duration for when it completes
   const timerDurationRef = useRef<number>(0);
+  const lastWaterReminderRef = useRef<number>(0);
+  const reminderIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Save tasks to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem("studyTasks", JSON.stringify(tasks));
+  }, [tasks]);
+
+  // Reminder system - every 20 seconds with affirmation, water only once per minute
+  useEffect(() => {
+    if (isRunning && timeRemaining > 0) {
+      reminderIntervalRef.current = setInterval(() => {
+        const now = Date.now();
+        const timeSinceLastWater = now - lastWaterReminderRef.current;
+        
+        // Show water reminder only once per minute (60000ms)
+        if (timeSinceLastWater >= 60000) {
+          setCurrentReminder("💧 Stay hydrated! Take a sip of water.");
+          lastWaterReminderRef.current = now;
+        } else {
+          // Show random positive affirmation
+          const randomAffirmation = POSITIVE_AFFIRMATIONS[Math.floor(Math.random() * POSITIVE_AFFIRMATIONS.length)];
+          setCurrentReminder(randomAffirmation);
+        }
+      }, 20000); // Every 20 seconds
+      
+      return () => {
+        if (reminderIntervalRef.current) {
+          clearInterval(reminderIntervalRef.current);
+        }
+      };
+    } else {
+      setCurrentReminder("");
+      if (reminderIntervalRef.current) {
+        clearInterval(reminderIntervalRef.current);
+      }
+    }
+  }, [isRunning, timeRemaining]);
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -70,12 +132,26 @@ const Study = () => {
     return `${mins.toString().padStart(2, "0")}.${secs.toString().padStart(2, "0")}`;
   };
 
+  const handleTimerClick = (minutes: number) => {
+    setPendingTimerMinutes(minutes);
+    setShowWaterPrep(true);
+  };
+
   const startTimer = (minutes: number) => {
     setSelectedTime(minutes);
     timerDurationRef.current = minutes; // Store the duration in ref
     setTimeRemaining(minutes * 60);
     setIsRunning(true);
     setShowBreak(false);
+    lastWaterReminderRef.current = Date.now(); // Reset water reminder timer
+  };
+
+  const confirmWaterReady = () => {
+    setShowWaterPrep(false);
+    if (pendingTimerMinutes !== null) {
+      startTimer(pendingTimerMinutes);
+      setPendingTimerMinutes(null);
+    }
   };
 
   const toggleTimer = () => {
@@ -87,6 +163,7 @@ const Study = () => {
     setTimeRemaining(0);
     setSelectedTime(null);
     setShowBreak(false);
+    setCurrentReminder("");
   };
 
   const addTask = () => {
@@ -109,6 +186,29 @@ const Study = () => {
     }, 2000);
   };
 
+  // Water Preparation Screen
+  if (showWaterPrep) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4">
+        <div className="bg-sky-100 rounded-3xl p-8 max-w-sm w-full text-center shadow-card animate-scale-in">
+          <Droplet className="w-16 h-16 mx-auto mb-4 text-sky-500" />
+          <h2 className="font-display text-2xl font-bold text-sky-800 mb-4">
+            HYDRATION CHECK! 💧
+          </h2>
+          <p className="text-sky-700 mb-6 text-sm">
+            Before you start, please fill up a bottle of water and keep it close by. Staying hydrated helps you focus better!
+          </p>
+          <Button 
+            onClick={confirmWaterReady}
+            className="bg-sky-500 hover:bg-sky-600 text-white"
+          >
+            I'm Ready to Focus!
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   // Break Screen
   if (showBreak) {
     return (
@@ -117,9 +217,17 @@ const Study = () => {
           <h2 className="font-display text-2xl font-bold text-pink-foreground mb-4">
             TIME FOR A BREAK!
           </h2>
-          <p className="text-pink-foreground/80 mb-6 text-sm">
+          <p className="text-pink-foreground/80 mb-4 text-sm">
             Now close your eyes and rest to gain more energy!
           </p>
+          <div className="bg-pink-foreground/10 rounded-xl p-4 mb-4">
+            <p className="text-pink-foreground font-medium text-sm mb-2">🌬️ Don't forget to:</p>
+            <ul className="text-pink-foreground/80 text-xs text-left space-y-1">
+              <li>• Stretch your body</li>
+              <li>• Get some fresh air</li>
+              <li>• Take a few deep breaths</li>
+            </ul>
+          </div>
           <img 
             src={meditation} 
             alt="Meditation" 
@@ -162,12 +270,19 @@ const Study = () => {
       <div className="min-h-screen flex items-center justify-center p-4">
         <div className="bg-card rounded-3xl p-8 max-w-sm w-full text-center shadow-card animate-scale-in">
           <p className="text-muted-foreground text-sm mb-2">TIME:</p>
-          <div className="bg-background rounded-2xl py-6 px-8 mb-6 shadow-soft">
+          <div className="bg-background rounded-2xl py-6 px-8 mb-4 shadow-soft">
             <p className="font-display text-5xl font-bold text-foreground">
               {formatTime(timeRemaining)}
             </p>
             <p className="text-muted-foreground text-sm">MIN.</p>
           </div>
+          
+          {/* Reminder Display */}
+          {currentReminder && (
+            <div className="bg-primary/10 rounded-xl py-3 px-4 mb-4 animate-fade-in">
+              <p className="text-primary font-medium text-sm">{currentReminder}</p>
+            </div>
+          )}
           
           <img 
             src={meditation} 
@@ -264,7 +379,7 @@ const Study = () => {
             {TIMER_OPTIONS.map((option) => (
               <button
                 key={option.minutes}
-                onClick={() => startTimer(option.minutes)}
+                onClick={() => handleTimerClick(option.minutes)}
                 className="w-full flex items-center justify-between bg-card/80 hover:bg-card rounded-xl p-4 transition-all hover:scale-[1.02] shadow-soft"
               >
                 <div className="flex items-center gap-3">

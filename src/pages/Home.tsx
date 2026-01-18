@@ -9,7 +9,7 @@ const Home = () => {
     <div className="min-h-screen flex flex-col">
       {/* Hero Section */}
       <section className="flex-1 container mx-auto px-4 py-12 flex flex-col items-center justify-center">
-        <h1 className="font-display text-3xl md:text-5xl font-bold text-primary text-center mb-8 animate-fade-in">
+        <h1 className="font-display text-3xl md:text-5xl font-bold text-primary text-center mb-12 animate-fade-in">
           BUILD YOUR GARDEN AND STAY FOCUSED!
         </h1>
         
@@ -25,7 +25,8 @@ const Home = () => {
             </div>
           </div>
           
-          <div className="flex flex-col items-center gap-4 animate-float" style={{ animationDelay: "0.5s" }}>
+          {/* Small pictures - row on mobile, column on desktop */}
+          <div className="flex flex-row md:flex-col items-center justify-center gap-4 animate-float" style={{ animationDelay: "0.5s" }}>
             <div className="bg-card rounded-2xl p-4 shadow-card">
               <img 
                 src={booksFlowers} 

@@ -1,30 +1,33 @@
-import { useState } from "react";
-import { Flower2, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { Flower2, Menu, X } from "lucide-react";
+import { useState } from "react";
+
+const navItems = [
+  { path: "/", label: "Home" },
+  { path: "/study", label: "Study" },
+  { path: "/garden", label: "My Garden" },
+  { path: "/qa", label: "Q&A" },
+  { path: "/about", label: "About Us" },
+];
 
 const Header = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
-  const navItems = [
-    { label: "Study", path: "/study" },
-    { label: "My Garden", path: "/garden" },
-    { label: "Q&A", path: "/qa" },
-    { label: "About Us", path: "/about" },
-  ];
 
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-card/80 backdrop-blur-sm border-b border-border">
+    <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border shadow-soft">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group" onClick={closeMenu}>
+        <Link to="/" className="flex items-center gap-3 group" onClick={closeMenu}>
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
             <Flower2 className="w-6 h-6 text-primary" />
           </div>
           <div className="flex flex-col">
             <span className="font-display text-lg font-bold text-primary leading-tight">STUDY</span>
             <span className="font-display text-lg font-bold text-primary leading-tight">FLOW.ER</span>
+            <span className="text-[10px] text-muted-foreground leading-tight">The emergency room to get the study flow you need</span>
           </div>
         </Link>
         
@@ -33,27 +36,27 @@ const Header = () => {
             <Link
               key={item.path}
               to={item.path}
-              className={`relative font-medium transition-colors hover:text-primary ${
-                location.pathname === item.path ? "text-primary" : "text-foreground/70"
+              className={`font-medium transition-colors hover:text-primary ${
+                location.pathname === item.path 
+                  ? "text-primary" 
+                  : "text-foreground/70"
               }`}
             >
               {item.label}
-              {location.pathname === item.path && (
-                <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-highlight rounded-full" />
-              )}
             </Link>
           ))}
         </nav>
 
+        {/* Mobile Menu Button */}
         <button 
-          className="md:hidden p-2 hover:bg-background rounded-lg transition-colors"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden p-2 rounded-xl hover:bg-background transition-colors"
+          onClick={toggleMenu}
           aria-label="Toggle menu"
         >
           {isMenuOpen ? (
-            <X className="w-6 h-6" />
+            <X className="w-6 h-6 text-foreground" />
           ) : (
-            <Menu className="w-6 h-6" />
+            <Menu className="w-6 h-6 text-foreground" />
           )}
         </button>
       </div>
