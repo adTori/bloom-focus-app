@@ -70,7 +70,11 @@ const Study = () => {
 
   // Reminder system - every 20 seconds with affirmation, water only once per minute
   useEffect(() => {
-    if (isRunning && timeRemaining > 0) {
+    if (isRunning) {
+      // Show immediate affirmation when timer starts
+      const randomAffirmation = POSITIVE_AFFIRMATIONS[Math.floor(Math.random() * POSITIVE_AFFIRMATIONS.length)];
+      setCurrentReminder(randomAffirmation);
+      
       reminderIntervalRef.current = setInterval(() => {
         const now = Date.now();
         const timeSinceLastWater = now - lastWaterReminderRef.current;
@@ -81,8 +85,8 @@ const Study = () => {
           lastWaterReminderRef.current = now;
         } else {
           // Show random positive affirmation
-          const randomAffirmation = POSITIVE_AFFIRMATIONS[Math.floor(Math.random() * POSITIVE_AFFIRMATIONS.length)];
-          setCurrentReminder(randomAffirmation);
+          const affirmation = POSITIVE_AFFIRMATIONS[Math.floor(Math.random() * POSITIVE_AFFIRMATIONS.length)];
+          setCurrentReminder(affirmation);
         }
       }, 20000); // Every 20 seconds
       
@@ -97,7 +101,7 @@ const Study = () => {
         clearInterval(reminderIntervalRef.current);
       }
     }
-  }, [isRunning, timeRemaining]);
+  }, [isRunning]); // Only depend on isRunning, not timeRemaining
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
