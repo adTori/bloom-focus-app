@@ -16,6 +16,10 @@ const QA = () => {
       answer: "The study timers help you focus using the Pomodoro technique. Choose a focus time (5, 15, 30, or 45 minutes), and when the timer completes, you'll be reminded to take a break. The minutes you study are tracked in your garden!",
     },
     {
+      question: "What are bouquets?",
+      answer: "Bouquets are milestone rewards! For every 3 flowers you collect, you earn 1 bouquet. It's a fun way to track your bigger achievements - keep studying to grow your bouquet collection!",
+    },
+    {
       question: "How does my garden grow?",
       answer: "Your garden grows as you complete tasks and study sessions. The more you focus and accomplish, the more flowers bloom in your garden. It's a visual representation of your productivity!",
     },
