@@ -15,5 +15,5 @@ This project is built with:
 - Tailwind CSS
 
 
-<img width="1915" height="986" alt="Skärmbild 2026-01-19 115122" src="https://github.com/user-attachments/assets/1e3ceeb9-4260-437d-869b-378c18792c4f" />
-<img width="1917" height="985" alt="Skärmbild 2026-01-19 115144" src="https://github.com/user-attachments/assets/5315822f-8178-4bd3-823c-ce280f5925ad" />
+<img width="1900" height="987" alt="Skärmbild 2026-01-19 180715" src="https://github.com/user-attachments/assets/21a361ef-9526-4ee6-8da6-dad087fd9122" />
+<img width="1899" height="988" alt="Skärmbild 2026-01-19 180807" src="https://github.com/user-attachments/assets/bd382af9-1703-46d4-b0ee-d779185bf659" />
