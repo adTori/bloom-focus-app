@@ -313,7 +313,7 @@ const Study = () => {
       <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
         {/* Tasks Card */}
         <div className="bg-card rounded-3xl p-6 shadow-card animate-fade-in">
-          <h2 className="font-display text-xl font-bold text-foreground mb-4">Your Tasks</h2>
+          <h2 className="font-display text-xl font-bold text-foreground mb-4">My To Do List</h2>
           <div className="space-y-3 mb-4">
             {tasks.map((task) => (
               <div 
