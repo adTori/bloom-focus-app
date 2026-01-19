@@ -10,7 +10,7 @@ const Home = () => {
       {/* Hero Section */}
       <section className="flex-1 container mx-auto px-4 py-12 flex flex-col items-center justify-center">
         <h1 className="font-display text-3xl md:text-5xl font-bold text-primary text-center mb-12 md:mb-16 animate-fade-in">
-          BUILD YOUR GARDEN AND STAY FOCUSED!
+          BUILD YOUR GARDEN AND STAY FOCUSED
         </h1>
         
         {/* Illustrations Grid */}
