@@ -1,10 +1,23 @@
+import { useState } from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
+import { Button } from "@/components/ui/button";
+import { RotateCcw } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 const QA = () => {
   const faqs = [
     {
@@ -35,7 +48,21 @@ const QA = () => {
       question: "Is my progress saved?",
       answer: "Yes! Your flowers, tasks, and study minutes are saved locally in your browser. As long as you use the same browser, your garden will be waiting for you.",
     },
+    {
+      question: "How do I reset my progress?",
+      answer: "You can reset all your progress using the 'Reset All Progress' button at the bottom of this page. This will clear your flowers, tasks, study minutes, and start fresh. This action cannot be undone!",
+    },
   ];
+
+  const [isResetComplete, setIsResetComplete] = useState(false);
+
+  const handleResetAll = () => {
+    localStorage.removeItem("earnedFlowers");
+    localStorage.removeItem("studyTasks");
+    localStorage.removeItem("totalStudyMinutes");
+    setIsResetComplete(true);
+    setTimeout(() => setIsResetComplete(false), 3000);
+  };
 
   return (
     <div className="min-h-screen py-8 px-4">
@@ -62,6 +89,43 @@ const QA = () => {
               </AccordionItem>
             ))}
           </Accordion>
+        </div>
+
+        {/* Reset Section */}
+        <div className="bg-card rounded-3xl p-6 shadow-card animate-fade-in mt-6" style={{ animationDelay: "0.2s" }}>
+          <h2 className="font-display text-xl font-bold text-foreground mb-2">Reset Progress</h2>
+          <p className="text-muted-foreground text-sm mb-4">
+            Want to start fresh? This will clear all your flowers, tasks, and study minutes. This action cannot be undone.
+          </p>
+          
+          {isResetComplete ? (
+            <div className="bg-green-100 text-green-800 rounded-xl p-4 text-center animate-fade-in">
+              ✅ All progress has been reset! Refresh the page to see changes.
+            </div>
+          ) : (
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive" className="w-full">
+                  <RotateCcw className="w-4 h-4 mr-2" />
+                  Reset All Progress
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This will permanently delete all your flowers, tasks, and study minutes. Your garden will be empty and you'll start from scratch.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleResetAll}>
+                    Yes, Reset Everything
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          )}
         </div>
       </div>
     </div>
