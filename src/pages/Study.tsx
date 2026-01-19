@@ -225,7 +225,7 @@ const Study = () => {
             Now close your eyes and rest to gain more energy!
           </p>
           <div className="bg-pink-foreground/10 rounded-xl p-4 mb-4">
-            <p className="text-pink-foreground font-medium text-sm mb-2">🌬️ Don't forget to:</p>
+            <p className="text-pink-foreground font-medium text-sm mb-2">🌬️ Don't forget to also:</p>
             <ul className="text-pink-foreground/80 text-xs text-left space-y-1">
               <li>• Stretch your body</li>
               <li>• Get some fresh air</li>
