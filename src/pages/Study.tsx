@@ -32,6 +32,19 @@ const POSITIVE_AFFIRMATIONS = [
   "Believe in yourself! 💫",
 ];
 
+const BREAK_ADVICES = [
+  "🌬️ Take a few deep breaths",
+  "🧘 Stretch your body gently",
+  "🌿 Get some fresh air",
+  "👀 Rest your eyes - look at something far away",
+  "💧 Drink some water",
+  "🚶 Take a short walk",
+  "🎵 Listen to a calming song",
+  "☀️ Step outside for a moment",
+  "🌸 Appreciate something beautiful around you",
+  "🤸 Do a quick stretch routine",
+];
+
 const Study = () => {
   const navigate = useNavigate();
   
@@ -215,22 +228,25 @@ const Study = () => {
 
   // Break Screen
   if (showBreak) {
+    const totalMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
+    const earnedFlowers = JSON.parse(localStorage.getItem("earnedFlowers") || "[]");
+    const totalFlowers = earnedFlowers.length;
+    const randomAdvice = BREAK_ADVICES[Math.floor(Math.random() * BREAK_ADVICES.length)];
+    
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <div className="bg-pink rounded-3xl p-8 max-w-sm w-full text-center shadow-card animate-scale-in">
           <h2 className="font-display text-2xl font-bold text-pink-foreground mb-4">
-            TIME FOR A BREAK!
+            TIME'S UP
           </h2>
+          <p className="text-pink-foreground/80 mb-2 text-sm">
+            You've studied for {totalMinutes} minutes total and earned {totalFlowers} flower{totalFlowers !== 1 ? 's' : ''}!
+          </p>
           <p className="text-pink-foreground/80 mb-4 text-sm">
             Now close your eyes and rest to gain more energy!
           </p>
           <div className="bg-pink-foreground/10 rounded-xl p-4 mb-4">
-            <p className="text-pink-foreground font-medium text-sm mb-2">🌬️ Don't forget to also:</p>
-            <ul className="text-pink-foreground/80 text-xs text-left space-y-1">
-              <li>• Stretch your body</li>
-              <li>• Get some fresh air</li>
-              <li>• Take a few deep breaths</li>
-            </ul>
+            <p className="text-pink-foreground font-medium text-sm">{randomAdvice}</p>
           </div>
           <img 
             src={meditation} 
