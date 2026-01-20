@@ -230,7 +230,9 @@ const Study = () => {
   if (showBreak) {
     const dailyMinutes = parseInt(localStorage.getItem("dailyStudyMinutes") || "0");
     const dailyFlowers = parseInt(localStorage.getItem("dailyFlowersEarned") || "0");
-    const randomAdvice = BREAK_ADVICES[Math.floor(Math.random() * BREAK_ADVICES.length)];
+    // Get 3 unique random advices
+    const shuffled = [...BREAK_ADVICES].sort(() => Math.random() - 0.5);
+    const threeAdvices = shuffled.slice(0, 3);
     
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
@@ -242,7 +244,12 @@ const Study = () => {
             Today you've studied for {dailyMinutes} minutes and earned {dailyFlowers} flower{dailyFlowers !== 1 ? 's' : ''}!
           </p>
           <div className="bg-pink-foreground/10 rounded-xl p-4 mb-4">
-            <p className="text-pink-foreground font-medium text-sm">Close your eyes and {randomAdvice.toLowerCase()} to get more energy</p>
+            <p className="text-pink-foreground font-medium text-sm mb-2">Gain more energy by:</p>
+            <ul className="text-pink-foreground/90 text-sm text-left space-y-1">
+              {threeAdvices.map((advice, index) => (
+                <li key={index}>• {advice}</li>
+              ))}
+            </ul>
           </div>
           <img 
             src={meditation} 
