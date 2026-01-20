@@ -4,7 +4,7 @@ import { Plus, X, Play, Pause, RotateCcw, Check, Droplet } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import meditation from "@/assets/meditation.png";
 import booksFlowers from "@/assets/books-flowers.png";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 interface Task {
   id: string;
@@ -75,6 +75,40 @@ const Study = () => {
   const timerDurationRef = useRef<number>(0);
   const lastWaterReminderRef = useRef<number>(0);
   const reminderIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const workerRef = useRef<Worker | null>(null);
+  const breakAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Initialize Web Worker for background timer
+  useEffect(() => {
+    workerRef.current = new Worker('/timer-worker.js');
+    
+    workerRef.current.onmessage = (e) => {
+      const { type, time } = e.data;
+      if (type === 'tick') {
+        setTimeRemaining(time);
+      } else if (type === 'complete') {
+        setIsRunning(false);
+        setShowBreak(true);
+        // Save the completed timer minutes using the ref value
+        const completedMinutes = timerDurationRef.current;
+        const totalMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
+        const dailyMinutes = parseInt(localStorage.getItem("dailyStudyMinutes") || "0");
+        localStorage.setItem("totalStudyMinutes", String(totalMinutes + completedMinutes));
+        localStorage.setItem("dailyStudyMinutes", String(dailyMinutes + completedMinutes));
+        // Update daily flowers count
+        const dailyFlowers = parseInt(localStorage.getItem("dailyFlowersEarned") || "0");
+        localStorage.setItem("dailyFlowersEarned", String(dailyFlowers + 1));
+        // Award a flower for completing the timer
+        const earnedFlowers = JSON.parse(localStorage.getItem("earnedFlowers") || "[]");
+        earnedFlowers.push({ id: Date.now(), type: Math.floor(Math.random() * 9), reason: "timer" });
+        localStorage.setItem("earnedFlowers", JSON.stringify(earnedFlowers));
+      }
+    };
+    
+    return () => {
+      workerRef.current?.terminate();
+    };
+  }, []);
 
   // Save tasks to localStorage whenever they change
   useEffect(() => {
@@ -116,32 +150,37 @@ const Study = () => {
     }
   }, [isRunning]); // Only depend on isRunning, not timeRemaining
 
+  // Sync with worker when running state changes
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    if (isRunning && timeRemaining > 0 && workerRef.current) {
+      workerRef.current.postMessage({ action: 'start', time: timeRemaining });
+    } else if (!isRunning && workerRef.current) {
+      workerRef.current.postMessage({ action: 'pause' });
+    }
+  }, [isRunning]);
+
+  // Request wake lock to keep timer running
+  useEffect(() => {
+    let wakeLock: WakeLockSentinel | null = null;
     
-    if (isRunning && timeRemaining > 0) {
-      interval = setInterval(() => {
-        setTimeRemaining((prev) => {
-          if (prev <= 1) {
-            setIsRunning(false);
-            setShowBreak(true);
-            // Save the completed timer minutes using the ref value
-            const completedMinutes = timerDurationRef.current;
-            const totalMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
-            localStorage.setItem("totalStudyMinutes", String(totalMinutes + completedMinutes));
-            // Award a flower for completing the timer
-            const earnedFlowers = JSON.parse(localStorage.getItem("earnedFlowers") || "[]");
-            earnedFlowers.push({ id: Date.now(), type: Math.floor(Math.random() * 9), reason: "timer" });
-            localStorage.setItem("earnedFlowers", JSON.stringify(earnedFlowers));
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
+    const requestWakeLock = async () => {
+      if ('wakeLock' in navigator && isRunning) {
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+        } catch (err) {
+          console.log('Wake Lock not supported or failed');
+        }
+      }
+    };
+    
+    if (isRunning) {
+      requestWakeLock();
     }
     
-    return () => clearInterval(interval);
-  }, [isRunning, timeRemaining]);
+    return () => {
+      wakeLock?.release();
+    };
+  }, [isRunning]);
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -234,6 +273,26 @@ const Study = () => {
     const shuffled = [...BREAK_ADVICES].sort(() => Math.random() - 0.5);
     const threeAdvices = shuffled.slice(0, 3);
     
+    // Play calm instrumental audio
+    if (!breakAudioRef.current) {
+      breakAudioRef.current = new Audio('https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3');
+      breakAudioRef.current.loop = true;
+      breakAudioRef.current.volume = 0.3;
+      breakAudioRef.current.play().catch(() => {});
+    }
+    
+    const handleNewSession = () => {
+      breakAudioRef.current?.pause();
+      breakAudioRef.current = null;
+      resetTimer();
+    };
+    
+    const handleShowProgress = () => {
+      breakAudioRef.current?.pause();
+      breakAudioRef.current = null;
+      navigate("/garden");
+    };
+    
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <div className="bg-pink rounded-3xl p-8 max-w-sm w-full text-center shadow-card animate-scale-in">
@@ -243,7 +302,7 @@ const Study = () => {
           <p className="text-pink-foreground/80 mb-4 text-sm">
             Today you've studied for {dailyMinutes} minutes and earned {dailyFlowers} flower{dailyFlowers !== 1 ? 's' : ''}!
           </p>
-          <div className="bg-pink-foreground/10 rounded-xl p-4 mb-4">
+          <div className="bg-pink-foreground/10 rounded-xl p-4 mb-8">
             <p className="text-pink-foreground font-medium text-sm mb-2">Gain more energy by:</p>
             <ul className="text-pink-foreground/90 text-sm text-left space-y-1">
               {threeAdvices.map((advice, index) => (
@@ -251,14 +310,21 @@ const Study = () => {
               ))}
             </ul>
           </div>
-          <img 
-            src={meditation} 
-            alt="Meditation" 
-            className="w-48 h-48 mx-auto mb-6 animate-float"
-          />
-          <Button variant="study" onClick={completeSession}>
-            Very Well Done!
-          </Button>
+          <div className="bg-[#FFFAFA] rounded-2xl p-4 mb-6">
+            <img 
+              src={meditation} 
+              alt="Meditation" 
+              className="w-48 h-48 mx-auto animate-float"
+            />
+          </div>
+          <div className="flex flex-col gap-3">
+            <Button variant="study" onClick={handleNewSession}>
+              New Study Session
+            </Button>
+            <Button variant="garden" onClick={handleShowProgress}>
+              Show My Progress
+            </Button>
+          </div>
         </div>
       </div>
     );
