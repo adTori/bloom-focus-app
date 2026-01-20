@@ -228,25 +228,21 @@ const Study = () => {
 
   // Break Screen
   if (showBreak) {
-    const totalMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
-    const earnedFlowers = JSON.parse(localStorage.getItem("earnedFlowers") || "[]");
-    const totalFlowers = earnedFlowers.length;
+    const dailyMinutes = parseInt(localStorage.getItem("dailyStudyMinutes") || "0");
+    const dailyFlowers = parseInt(localStorage.getItem("dailyFlowersEarned") || "0");
     const randomAdvice = BREAK_ADVICES[Math.floor(Math.random() * BREAK_ADVICES.length)];
     
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <div className="bg-pink rounded-3xl p-8 max-w-sm w-full text-center shadow-card animate-scale-in">
           <h2 className="font-display text-2xl font-bold text-pink-foreground mb-4">
-            TIME'S UP
+            TIME TO REST
           </h2>
-          <p className="text-pink-foreground/80 mb-2 text-sm">
-            You've studied for {totalMinutes} minutes total and earned {totalFlowers} flower{totalFlowers !== 1 ? 's' : ''}!
-          </p>
           <p className="text-pink-foreground/80 mb-4 text-sm">
-            Now close your eyes and rest to gain more energy!
+            Today you've studied for {dailyMinutes} minutes and earned {dailyFlowers} flower{dailyFlowers !== 1 ? 's' : ''}!
           </p>
           <div className="bg-pink-foreground/10 rounded-xl p-4 mb-4">
-            <p className="text-pink-foreground font-medium text-sm">{randomAdvice}</p>
+            <p className="text-pink-foreground font-medium text-sm">Close your eyes and {randomAdvice.toLowerCase()} to get more energy</p>
           </div>
           <img 
             src={meditation} 
