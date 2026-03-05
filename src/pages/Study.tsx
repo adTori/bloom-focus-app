@@ -89,6 +89,12 @@ const Study = () => {
       } else if (type === 'complete') {
         setIsRunning(false);
         setShowBreak(true);
+        // Play notification sound
+        try {
+          const notifAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
+          notifAudio.volume = 0.5;
+          notifAudio.play().catch(() => {});
+        } catch {}
         // Save the completed timer minutes using the ref value
         const completedMinutes = timerDurationRef.current;
         const totalMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
@@ -300,17 +306,19 @@ const Study = () => {
             TIME TO REST
           </h2>
           <p className="text-pink-foreground/80 mb-4 text-sm">
-            Today you've studied for {dailyMinutes} minutes and earned {dailyFlowers} flower{dailyFlowers !== 1 ? 's' : ''}!
+            Today you've studied for {dailyMinutes} minutes
+            <br />
+            and earned {dailyFlowers} flower{dailyFlowers !== 1 ? 's' : ''}
           </p>
-          <div className="bg-pink-foreground/10 rounded-xl p-4 mb-8">
-            <p className="text-pink-foreground font-medium text-sm mb-2">Gain more energy by:</p>
+          <div className="bg-[#FFFAFA] rounded-xl p-4 mb-4">
+            <p className="text-pink-foreground font-medium text-sm mb-2">Ideas to gain more energy:</p>
             <ul className="text-pink-foreground/90 text-sm text-left space-y-1">
               {threeAdvices.map((advice, index) => (
                 <li key={index}>• {advice}</li>
               ))}
             </ul>
           </div>
-          <div className="bg-[#FFFAFA] rounded-2xl p-4 mb-6">
+          <div className="bg-white rounded-2xl p-4 mb-6 mt-6">
             <img 
               src={meditation} 
               alt="Meditation" 
@@ -318,10 +326,10 @@ const Study = () => {
             />
           </div>
           <div className="flex flex-col gap-3">
-            <Button variant="study" onClick={handleNewSession}>
+            <Button variant="study" onClick={handleNewSession} className="w-full">
               New Study Session
             </Button>
-            <Button variant="garden" onClick={handleShowProgress}>
+            <Button variant="garden" onClick={handleShowProgress} className="w-full">
               Show My Progress
             </Button>
           </div>

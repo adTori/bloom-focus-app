@@ -18,19 +18,24 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+
 const QA = () => {
   const faqs = [
     {
       question: "How do I earn flowers?",
-      answer: "You earn flowers by completing tasks on the Study page. Each task you check off adds a beautiful flower to your garden! You also get a bonus flower just for opening the app each day.",
+      answer: "You earn flowers by completing tasks on the Study page. Each task you check off adds a beautiful flower to your garden! You also earn a flower when you complete a focus timer session.",
     },
     {
       question: "What are the study timers for?",
-      answer: "The study timers help you focus using the Pomodoro technique. Choose a focus time (5, 15, 30, or 45 minutes), and when the timer completes, you'll be reminded to take a break. The minutes you study are tracked in your garden!",
+      answer: "The study timers help you focus using the Pomodoro technique. Choose a focus time (5, 15, 30, or 45 minutes), and when the timer completes, you'll hear a notification sound and be taken to a rest screen. The timers work even when your screen is off!",
+    },
+    {
+      question: "What happens before I start a timer?",
+      answer: "Before starting a focus session, you'll see a hydration check screen reminding you to fill up a water bottle. During the session, you'll also receive positive affirmations and hydration reminders to keep you going.",
     },
     {
       question: "How does my garden grow?",
-      answer: "Your garden grows as you complete tasks and study sessions. The more you focus and accomplish, the more flowers bloom in your garden. It's a visual representation of your productivity!",
+      answer: "Your garden grows as you complete tasks and focus sessions. The more you focus and accomplish, the more flowers bloom in your garden. It's a visual representation of your productivity!",
     },
     {
       question: "What are bouquets?",
@@ -42,7 +47,11 @@ const QA = () => {
     },
     {
       question: "What happens after a focus session?",
-      answer: "After completing a focus session, you'll see a break screen encouraging you to rest your eyes and recharge. Taking breaks is important for sustained productivity!",
+      answer: "After completing a focus session, you'll hear a notification sound and see a 'Time to Rest' screen with calm instrumental music. It shows your daily progress, ideas to gain more energy, and gives you the option to start a new study session or view your garden progress.",
+    },
+    {
+      question: "Does the timer work in the background?",
+      answer: "Yes! The timer uses background technology so it keeps running even if you switch tabs or your screen turns off. You'll hear a notification sound when it completes.",
     },
     {
       question: "Is my progress saved?",
@@ -60,6 +69,8 @@ const QA = () => {
     localStorage.removeItem("earnedFlowers");
     localStorage.removeItem("studyTasks");
     localStorage.removeItem("totalStudyMinutes");
+    localStorage.removeItem("dailyStudyMinutes");
+    localStorage.removeItem("dailyFlowersEarned");
     setIsResetComplete(true);
     setTimeout(() => setIsResetComplete(false), 3000);
   };
