@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Plus, X, Play, Pause, RotateCcw, Check, Droplet } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
+import { Plus, X, Play, Pause, RotateCcw, Check, Droplet, Volume2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import meditation from "@/assets/meditation.png";
 import booksFlowers from "@/assets/books-flowers.png";
@@ -89,12 +90,12 @@ const Study = () => {
       } else if (type === 'complete') {
         setIsRunning(false);
         setShowBreak(true);
-        // Play notification sound
-        try {
-          const notifAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
-          notifAudio.volume = 0.5;
-          notifAudio.play().catch(() => {});
-        } catch {}
+          // Play notification sound
+          try {
+            const notifAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
+            notifAudio.volume = 0.4;
+            notifAudio.play().catch(() => {});
+          } catch {}
         // Save the completed timer minutes using the ref value
         const completedMinutes = timerDurationRef.current;
         const totalMinutes = parseInt(localStorage.getItem("totalStudyMinutes") || "0");
@@ -323,6 +324,21 @@ const Study = () => {
               src={meditation} 
               alt="Meditation" 
               className="w-48 h-48 mx-auto animate-float"
+            />
+          </div>
+          {/* Volume Control */}
+          <div className="flex items-center gap-3 mb-6 px-2">
+            <Volume2 className="w-4 h-4 text-pink-foreground/70 flex-shrink-0" />
+            <Slider
+              defaultValue={[30]}
+              max={100}
+              step={1}
+              onValueChange={(value) => {
+                if (breakAudioRef.current) {
+                  breakAudioRef.current.volume = value[0] / 100;
+                }
+              }}
+              className="flex-1"
             />
           </div>
           <div className="flex flex-col gap-3">
