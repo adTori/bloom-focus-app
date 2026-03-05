@@ -57,12 +57,12 @@ const Home = () => {
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{ animationDelay: "0.3s" }}>
           <Link to="/study">
-            <Button variant="study" size="lg" className="min-w-[160px]">
+            <Button variant="study" size="lg" className="w-full min-w-[200px]">
               Study
             </Button>
           </Link>
           <Link to="/garden">
-            <Button variant="garden" size="lg" className="min-w-[160px]">
+            <Button variant="garden" size="lg" className="w-full min-w-[200px]">
               My Garden
             </Button>
           </Link>
