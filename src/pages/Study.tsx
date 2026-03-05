@@ -78,6 +78,13 @@ const Study = () => {
   const reminderIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const workerRef = useRef<Worker | null>(null);
   const breakAudioRef = useRef<HTMLAudioElement | null>(null);
+  const [notifVolume, setNotifVolume] = useState(() => {
+    const saved = localStorage.getItem("notifVolume");
+    return saved ? parseFloat(saved) : 0.4;
+  });
+  const [notifMuted, setNotifMuted] = useState(() => {
+    return localStorage.getItem("notifMuted") === "true";
+  });
 
   // Initialize Web Worker for background timer
   useEffect(() => {
@@ -90,11 +97,15 @@ const Study = () => {
       } else if (type === 'complete') {
         setIsRunning(false);
         setShowBreak(true);
-          // Play notification sound
+          // Play notification sound using saved volume
           try {
-            const notifAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
-            notifAudio.volume = 0.4;
-            notifAudio.play().catch(() => {});
+            const savedMuted = localStorage.getItem("notifMuted") === "true";
+            if (!savedMuted) {
+              const savedVol = parseFloat(localStorage.getItem("notifVolume") || "0.4");
+              const notifAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
+              notifAudio.volume = savedVol;
+              notifAudio.play().catch(() => {});
+            }
           } catch {}
         // Save the completed timer minutes using the ref value
         const completedMinutes = timerDurationRef.current;
@@ -522,6 +533,43 @@ const Study = () => {
               "Every flower blooms with focus"
             </p>
             <p className="text-muted-foreground text-xs mt-1">Pick a timer to start growing</p>
+          </div>
+        </div>
+      </div>
+
+        {/* Notification Sound Volume */}
+        <div className="max-w-4xl mx-auto mt-6 bg-card rounded-3xl p-5 shadow-card animate-fade-in" style={{ animationDelay: "0.2s" }}>
+          <p className="text-sm font-medium text-foreground mb-1">🔔 Timer Finish Sound</p>
+          <p className="text-xs text-muted-foreground mb-3">Adjust the volume of the chime that plays when your focus timer ends.</p>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => {
+                const newMuted = !notifMuted;
+                setNotifMuted(newMuted);
+                localStorage.setItem("notifMuted", String(newMuted));
+              }}
+              className="text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
+            >
+              {notifMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            </button>
+            <Slider
+              defaultValue={[notifVolume * 100]}
+              max={100}
+              step={1}
+              onValueChange={(value) => {
+                const vol = value[0] / 100;
+                setNotifVolume(vol);
+                localStorage.setItem("notifVolume", String(vol));
+                if (value[0] === 0) {
+                  setNotifMuted(true);
+                  localStorage.setItem("notifMuted", "true");
+                } else if (notifMuted) {
+                  setNotifMuted(false);
+                  localStorage.setItem("notifMuted", "false");
+                }
+              }}
+              className="flex-1"
+            />
           </div>
         </div>
       </div>
