@@ -520,8 +520,6 @@ const Study = () => {
         </div>
       </div>
 
-    </div>
-
       {/* Decorative Image */}
       <div className="flex justify-center mt-8">
         <img 
