@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
-import { Plus, X, Play, Pause, RotateCcw, Check, Droplet, Volume2, VolumeX } from "lucide-react";
+import { Plus, X, Play, Pause, RotateCcw, Check, Droplet } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import meditation from "@/assets/meditation.png";
 import booksFlowers from "@/assets/books-flowers.png";
