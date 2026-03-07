@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
-import { Plus, X, Play, Pause, RotateCcw, Check, Droplet, Volume2, VolumeX } from "lucide-react";
+import { Plus, X, Play, Pause, RotateCcw, Check, Droplet } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import meditation from "@/assets/meditation.png";
 import booksFlowers from "@/assets/books-flowers.png";
@@ -318,32 +317,6 @@ const Study = () => {
               src={meditation} 
               alt="Meditation" 
               className="w-48 h-48 mx-auto animate-float"
-            />
-          </div>
-          {/* Volume Control */}
-          <div className="flex items-center gap-3 mb-6 px-2">
-            <button
-              onClick={() => {
-                if (breakAudioRef.current) {
-                  breakAudioRef.current.muted = !breakAudioRef.current.muted;
-                }
-              }}
-              className="text-pink-foreground/70 hover:text-pink-foreground transition-colors flex-shrink-0"
-            >
-              {breakAudioRef.current?.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
-            <Slider
-              defaultValue={[30]}
-              max={100}
-              step={1}
-              onValueChange={(value) => {
-                if (breakAudioRef.current) {
-                  breakAudioRef.current.volume = value[0] / 100;
-                  if (value[0] === 0) breakAudioRef.current.muted = true;
-                  else breakAudioRef.current.muted = false;
-                }
-              }}
-              className="flex-1"
             />
           </div>
           <div className="flex flex-col gap-3">
