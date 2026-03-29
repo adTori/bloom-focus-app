@@ -10,7 +10,7 @@ const Layout = () => {
       </main>
       <footer className="py-4 text-center border-t border-border bg-card/50">
         <p className="text-muted-foreground text-sm">
-          © 2026 by adTori. All rights reserved.
+          © 2026 Victoria Friberg
         </p>
       </footer>
     </div>
